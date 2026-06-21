@@ -1,0 +1,153 @@
+<div class="row mt-5">
+    <div class="col-md-10 offset-1">
+       <mat-card>
+            <h1 class="text-primary text-center">Online Loan Application Form</h1>
+            <form #loneform="ngForm" (ngSubmit)="Onsubmit()">
+
+            <div class="form-group">
+                    <label class="text-primary" for="fname">Applicant Name*</label>
+                    <input type="text"
+                    ngModel
+                    #fname="ngModel"
+                    name="fname"
+                    required
+                    id="fname"
+                    class="form-control"
+                    >
+                    <strong
+                    *ngIf="fname.touched && fname.hasError('required')"
+                    class="text-danger"
+                    >The Applicant Name is required filled!!!</strong>
+            </div>
+
+            <div class="form-group">
+                    <label class="text-primary" for="email">Email*</label>
+                    <input type="text"
+                    ngModel
+                    #email="ngModel"
+                    name="email"
+                    required
+                    id="email"
+                    pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+                    class="form-control"
+                    >
+                    <strong
+                    *ngIf="email.touched && email.hasError('required')"
+                    class="text-danger"
+                    >The Email required filled!!!</strong>
+                    <strong
+                    *ngIf="email.hasError('pattern')"
+                    class="text-danger"
+                    >Enter valid email like abc@gmail.com</strong>
+                </div>
+
+            <div class="form-group">
+                <label class="text-primary" for="mobile">Mobile*</label>
+                <input type="text"
+                ngModel
+                maxlength="10"
+                #mobile="ngModel"
+                name="mobile"
+                pattern="^[0-9]{10}$"
+                required
+                id="mobile"
+                class="form-control"
+                >
+                <strong
+                *ngIf="mobile.touched && mobile.hasError('required')"
+                class="text-danger"
+                >The Mobile is required filled!!!</strong>
+                <strong
+                *ngIf="mobile.dirty && mobile.hasError('pattern')"
+                class="text-danger"
+                >Plz enter valid mobile number minimun 10 digits!!!</strong>
+            </div>
+
+            <div class="form-group">
+                <label class="text-primary" for="pancard">Pancard*</label>
+                <input type="text"
+                ngModel
+                #pancard="ngModel"
+                maxlength="10"
+                name="pancard"
+                pattern="^[A-Z]{5}[0-9]{4}[A-Z]$"
+                required
+                id="pancard"
+                class="form-control"
+                >
+                <strong
+                *ngIf="pancard.touched && pancard.hasError('required')"
+                class="text-danger"
+                >The Pancard is required filled!!!</strong>
+                <strong
+                *ngIf="pancard.dirty && pancard.hasError('pattern')"
+                class="text-danger"
+                >Plz enter valid Pancard number</strong>
+            </div>
+
+            <div class="form-group">
+                <label class="text-primary" for="adhar">Adhar Card*</label>
+                <input type="text"
+                ngModel
+                #adhar="ngModel"
+                maxlength="12"
+                name="adhar"
+                pattern="^[0-9]{12}$"
+                required
+                id="adhar"
+                class="form-control"
+                >
+                <strong
+                *ngIf="adhar.touched && adhar.hasError('required')"
+                class="text-danger"
+                >The Adhar Card is required filled!!!</strong>
+                <strong
+                *ngIf="adhar.dirty && adhar.hasError('pattern')"
+                class="text-danger"
+                >Plz enter valid Adhar Card number</strong>
+            </div>
+
+            <div class="form-group">
+                <label class="text-primary" for="anualincome">Annual Income*</label>
+                <input type="text"
+                ngModel
+                #anualincome="ngModel"
+                maxlength="12"
+                name="anualincome"
+                required
+                id="anualincome"
+                class="form-control"
+                >
+                <strong
+                *ngIf="anualincome.touched && anualincome.hasError('required')"
+                class="text-danger"
+                >The Annual Income is required filled!!!</strong>
+            </div>
+
+            <div class="form-group">
+                <label class="text-primary" for="loneamount">Loan Ammount*</label>
+                <input type="number"
+                ngModel
+                #loneamount="ngModel"
+                maxlength="12"
+                name="loneamount"
+                min="50000"
+                required
+                id="loneamount"
+                class="form-control"
+                >
+                <strong
+                *ngIf="loneamount.touched && loneamount.hasError('required')"
+                class="text-danger"
+                >The Loan Ammount is required filled!!!</strong>
+                <strong
+                *ngIf="loneamount.dirty && loneamount.hasError('min')"
+                class="text-danger"
+                >The Loan Ammount allways greter than 50K</strong>
+            </div>
+
+            <button mat-raised-button color="primary">Apply</button>
+        </form>
+       </mat-card>
+    </div>
+</div>

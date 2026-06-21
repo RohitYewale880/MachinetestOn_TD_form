@@ -1,0 +1,108 @@
+<div class="row mt-5">
+    <div class="col-md-10 offset-1">
+        <mat-card>
+            <h1 class="text-primary text-center">E-Commerce Product Review Form
+</h1>
+            <form #reviewform="ngForm" (ngSubmit)="onsubmit()">
+
+            <div class="form-group">
+                    <label class="text-primary" for="cname">Customer Name*</label>
+                    <input type="text"
+                    ngModel
+                    #cname="ngModel"
+                    name="cname"
+                    required
+                    id="cname"
+                    class="form-control"
+                    >
+                    <strong
+                    *ngIf="cname.touched && cname.hasError('required')"
+                    class="text-danger"
+                    >The Customer Name is required filled!!!</strong>
+            </div>
+
+            <div class="form-group">
+                    <label class="text-primary" for="pname">Product Name*</label>
+                    <input type="text"
+                    ngModel
+                    #pname="ngModel"
+                    name="pname"
+                    required
+                    id="pname"
+                    class="form-control"
+                    >
+                    <strong
+                    *ngIf="pname.touched && pname.hasError('required')"
+                    class="text-danger"
+                    >The Product Name is required filled!!!</strong>
+            </div>
+
+            <div class="form-group">
+                    <label for="" class=text-primary>Rating*</label>
+                    <div class="form-group">
+                        <input type="radio" ngModel id="1" value="1" name="rating" #rating="ngModel" required class="mr-1">
+                        <label for="1" class="mr-2">1</label>
+                        <input type="radio" ngModel id="2" value="2" name="rating" required class="mr-1">
+                        <label for="2" class="mr-2">2</label>
+                        <input type="radio" ngModel id="3" value="3" name="rating" required class="mr-1">
+                        <label for="3" class="mr-2">3</label>
+                        <input type="radio" ngModel id="4" value="4" name="rating" required class="mr-1">
+                        <label for="4" class="mr-2">4</label>
+                        <input type="radio" ngModel id="5" value="5" name="rating" required class="mr-1">
+                        <label for="5">5</label>
+                        <strong
+                        *ngIf="rating.touched && rating.hasError('required')"
+                        class="text-danger"
+                        >The Rating is required filled!!!</strong>
+                    </div> 
+                    
+            </div>
+
+            <div class="form-group">
+                    <label class="text-primary" for="rtitle">Review Title*</label>
+                    <input type="text"
+                    ngModel
+                    #rtitle="ngModel"
+                    name="rtitle"
+                    required
+                    minlength="5"
+                    id="rtitle"
+                    class="form-control"
+                    >
+                    <strong
+                    *ngIf="rtitle.touched && rtitle.hasError('required')"
+                    class="text-danger"
+                    >The Review Title is required filled!!!</strong>
+                    <strong
+                    *ngIf="rtitle.dirty && rtitle.hasError('minlength')"
+                    class="text-danger"
+                    >The Review Title have minimun 5 characters</strong>
+            </div>
+
+            <div class="form-group">
+                    <label class="text-primary" for="rdiscription">Review Description*</label>
+                    <textarea 
+                    rows="5"
+                    ngModel
+                    #rdiscription="ngModel"
+                    name="rdiscription"
+                    required
+                    minlength="30"
+                    id="rdiscription"
+                    class="form-control"
+                    ></textarea>
+                    <strong
+                    *ngIf="rdiscription.touched && rdiscription.hasError('required')"
+                    class="text-danger"
+                    >The Review Description is required filled!!!</strong>
+                    <strong
+                    *ngIf="rdiscription.dirty && rdiscription.hasError('minlength')"
+                    class="text-danger"
+                    >The Review Description have minimun 30 characters</strong>
+            </div>
+
+            <button mat-raised-button color="primary">Submit</button>
+            </form>
+        </mat-card>
+    </div>
+</div>

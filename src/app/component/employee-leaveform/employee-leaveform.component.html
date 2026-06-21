@@ -1,0 +1,84 @@
+<div class="row mt-5">
+    <div class="col-md-10 offset-1">
+        <mat-card>
+            <h1 class="text-primary text-center">Employee Leave Application Form</h1>
+            <form #employeeform="ngForm" (ngSubmit)="onSubmit()">
+
+                <div class="form-group">
+                    <label class="text-primary" for="ename">Employee Name*</label>
+                    <input type="text" ngModel #ename="ngModel" name="ename" required id="ename" class="form-control">
+                    <strong *ngIf="ename.touched && ename.hasError('required')" class="text-danger">Employee Name is
+                        required filled!!!</strong>
+                </div>
+
+                <div class="form-group">
+                    <label class="text-primary" for="eId">Employee Id*</label>
+                    <input type="text" 
+                    ngModel 
+                    #eId="ngModel" 
+                    name="eId" 
+                    required 
+                    pattern="^E[0-9]{3}$"
+                    id="eId" 
+                    class="form-control">
+                    <strong *ngIf="eId.touched && eId.hasError('required')" class="text-danger">Employee Id is
+                        required filled!!!</strong>
+                    <strong *ngIf="eId.dirty && eId.hasError('pattern')" class="text-danger">Enter Employee Id Like E123</strong>
+                </div>
+
+                <div class="form-group">
+                    <label class="text-primary" for="leave">Leave Type*</label>
+                    <select type="text" 
+                    ngModel 
+                    #leave="ngModel" 
+                    name="leave" 
+                    required
+                    id="leave" 
+                    class="form-control">
+                <option ngValue="seek">Seek</option>    
+                <option ngValue="Maternity">Maternity</option>    
+                <option ngValue="Functional">Functional</option>    
+                <option ngValue="Functional">Functional</option>    
+                </select>
+                    <strong *ngIf="leave.touched && leave.hasError('required')" class="text-danger">Leave Type is required filled!!!</strong>
+                </div>
+
+                <div class="form-group">
+                    <label class="text-primary" for="todate">To Date*</label>
+                    <input type="Date" 
+                    [(ngModel)]="todata" 
+                    #todate="ngModel" 
+                    name="todate" 
+                    required 
+                    id="todate" 
+                    class="form-control">
+                    <strong *ngIf="todate.touched && todate.hasError('required')" class="text-danger">To Date is required filled!!!</strong>
+                </div>
+
+                <div class="form-group">
+                    <label class="text-primary" for="fromdate">From Date*</label>
+                    <input type="Date" 
+                    [(ngModel)]="fromdata" 
+                    #fromdate="ngModel" 
+                    name="fromdate" 
+                    required 
+                    id="fromdate" 
+                    class="form-control">
+                    <strong *ngIf="fromdate.touched && fromdate.hasError('required')" class="text-danger">From Date is required filled!!!</strong>
+                    <strong *ngIf="fromdata && todata && todata > fromdata" 
+                    class="text-danger">From Date is Allways greter then to date</strong>
+                </div>
+                
+                <div class="form-group">
+                    <label class="text-primary" for="reason">Reason*</label>
+                    <textarea minlength="20" type="text" rows="4" ngModel #reason="ngModel" name="reason" required id="reason" class="form-control"></textarea>
+                    <strong *ngIf="reason.touched && reason.hasError('required')" class="text-danger">Reason is
+                        required filled!!!</strong>
+                        <strong *ngIf="reason.dirty && reason.hasError('minlength')" class="text-danger"> The reason have atleast 20 charaters</strong>
+                </div>
+
+                <button mat-raised-button color="primary">Submit</button>
+            </form>
+        </mat-card>
+    </div>
+</div>
